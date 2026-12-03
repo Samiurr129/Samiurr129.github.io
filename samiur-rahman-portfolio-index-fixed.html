@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Samiur Rahman — DBA researcher in hydrogen freight analytics at the University of Gloucestershire. Python, SQL and machine learning projects, publications and research." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Samiur Rahman — Portfolio" />
+    <meta property="og:description" content="DBA researcher in hydrogen freight analytics. Python, SQL and machine learning projects, publications and research." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Samiur Rahman — Portfolio" />
+    <meta name="twitter:description" content="DBA researcher in hydrogen freight analytics. Python, SQL and machine learning projects, publications and research." />
+    <link rel="icon" href="data:," />
+    <title>Samiur Rahman Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f7f5;
+        --surface: #ffffff;
+        --surface-2: #eef1ee;
+        --ink: #16211d;
+        --ink-soft: #43524c;
+        --ink-faint: #6b7a74;
+        --line: #d9dfda;
+        --accent: #0c6b58;
+        --accent-ink: #ffffff;
+        --accent-tint: #e3efec;
+        --amber: #b45309;
+        --amber-tint: #faf0e2;
+        --radius: 14px;
+        --maxw: 1120px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1512;
+          --surface: #16201c;
+          --surface-2: #1b2823;
+          --ink: #e8efec;
+          --ink-soft: #b3c2bb;
+          --ink-faint: #84958d;
+          --line: #2a3a34;
+          --accent: #3ec9a7;
+          --accent-ink: #08231c;
+          --accent-tint: #173028;
+          --amber: #e8a34c;
+          --amber-tint: #2c2113;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16.5px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Nav ---------- */
+      nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: var(--maxw); margin: 0 auto; padding: 0 20px;
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      }
+      .nav-inner a {
+        color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+        padding: 12px 10px; min-height: 44px; display: inline-flex; align-items: center;
+      }
+      .nav-inner a:hover { color: var(--accent); }
+      .nav-inner .spacer { flex: 1; }
+      .nav-inner a.ext { color: var(--accent); font-weight: 600; }
+
+      /* ---------- Hero ---------- */
+      header.hero { padding: 64px 0 8px; }
+      .hero-role {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; letter-spacing: 0.04em;
+        color: var(--accent); text-transform: uppercase; margin: 0 0 14px;
+      }
+      h1 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: clamp(2.5rem, 6.5vw, 4rem); line-height: 1.08; font-weight: 700;
+        margin: 0 0 18px; letter-spacing: -0.01em;
+      }
+      .hero-lede { font-size: 1.18rem; color: var(--ink-soft); max-width: 46rem; margin: 0 0 10px; }
+      .hero-lede strong { color: var(--ink); font-weight: 600; }
+      .hero-meta { color: var(--ink-faint); font-size: 0.98rem; margin: 0 0 28px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 46px; padding: 10px 20px; border-radius: 10px;
+        font-weight: 600; font-size: 0.98rem; text-decoration: none;
+        border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .btn:hover { border-color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn svg { width: 18px; height: 18px; flex: none; }
+
+      .stat-strip {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+        background: var(--line); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; margin-bottom: 8px;
+      }
+      .stat { background: var(--surface); padding: 18px 20px; }
+      .stat .num { font-family: "IBM Plex Serif", serif; font-size: 1.7rem; font-weight: 700; line-height: 1.15; }
+      .stat .lbl { color: var(--ink-faint); font-size: 0.88rem; margin-top: 2px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 52px 0 8px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 700; margin: 0 0 6px; line-height: 1.2;
+      }
+      .sec-head p { color: var(--ink-soft); margin: 0; max-width: 44rem; }
+
+      /* Research */
+      .research-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px;
+      }
+      .research-card h3 { font-family: "IBM Plex Serif", serif; font-size: 1.35rem; margin: 0 0 10px; line-height: 1.3; }
+      .research-card p { color: var(--ink-soft); margin: 0 0 12px; }
+      .research-facts { list-style: none; margin: 0; padding: 0; }
+      .research-facts li {
+        padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.96rem;
+      }
+      .research-facts li:last-child { border-bottom: none; }
+      .research-facts .k { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); display: block; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        font-size: 0.85rem; font-weight: 500; padding: 5px 12px; border-radius: 999px;
+        background: var(--accent-tint); color: var(--ink); border: 1px solid var(--line);
+      }
+      .chip.amber { background: var(--amber-tint); }
+
+      /* Filter */
+      .filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+      .filter-btn {
+        min-height: 42px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+        font: inherit; font-size: 0.93rem; font-weight: 500;
+      }
+      .filter-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+      /* Project cards */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px; display: flex; flex-direction: column;
+      }
+      .card.hidden { display: none; }
+      .card .tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+      .card .theme {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; text-transform: uppercase;
+        letter-spacing: 0.06em; color: var(--accent); font-weight: 500;
+      }
+      .card .lang { font-size: 0.8rem; color: var(--ink-faint); font-family: "IBM Plex Mono", monospace; }
+      .card h3 { font-size: 1.22rem; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+      .card h3 a { color: var(--ink); text-decoration: none; }
+      .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+      .card p { color: var(--ink-soft); margin: 0 0 14px; font-size: 0.99rem; }
+      .metrics { display: flex; flex-wrap: wrap; gap: 18px; margin: 2px 0 16px; }
+      .metrics .m .v { font-family: "IBM Plex Serif", serif; font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+      .metrics .m .t { font-size: 0.8rem; color: var(--ink-faint); }
+      .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+      .stack span {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.76rem;
+        background: var(--surface-2); border-radius: 6px; padding: 3px 8px; color: var(--ink-soft);
+      }
+      .card .repo-link { margin-top: 16px; font-weight: 600; font-size: 0.93rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+      .card .repo-link:hover { text-decoration: underline; }
+      .featured { grid-column: 1 / -1; }
+      .featured-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+      .findings { list-style: none; margin: 0; padding: 0; }
+      .findings li { padding: 9px 0 9px 20px; position: relative; color: var(--ink-soft); font-size: 0.96rem; border-bottom: 1px dashed var(--line); }
+      .findings li:last-child { border-bottom: none; }
+      .findings li::before { content: ""; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+      .findings strong { color: var(--ink); }
+      figure.chart { margin: 0; }
+      figure.chart figcaption { font-size: 0.85rem; color: var(--ink-faint); margin-top: 8px; }
+      .chart-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; }
+
+      /* Publications / timeline / skills */
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+      .panel h3 { font-family: "IBM Plex Serif", serif; font-size: 1.2rem; margin: 0 0 14px; }
+      .pub-list { list-style: none; margin: 0; padding: 0; }
+      .pub-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .pub-list li:last-child { border-bottom: none; padding-bottom: 0; }
+      .pub-list .status {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--amber); font-weight: 500;
+      }
+      .pub-list .status.pub { color: var(--accent); }
+      .pub-list p { margin: 3px 0 0; color: var(--ink-soft); font-size: 0.97rem; }
+      .pub-list p strong { color: var(--ink); }
+      .timeline { list-style: none; margin: 0; padding: 0; }
+      .timeline li { padding: 12px 0 12px 20px; border-left: 2px solid var(--line); position: relative; }
+      .timeline li::before { content: ""; position: absolute; left: -6px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+      .timeline .when { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-faint); }
+      .timeline .what { font-weight: 600; margin: 2px 0; }
+      .timeline p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .skill-group { margin-bottom: 18px; }
+      .skill-group:last-child { margin-bottom: 0; }
+      .skill-group h4 { margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; }
+      .skill-group .chips { margin-top: 0; }
+
+      /* Research and data work */
+      .open-card {
+        border: 1px solid var(--accent); border-radius: var(--radius);
+        background: var(--accent-tint); padding: 28px;
+        display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start;
+      }
+      .open-card h3 { font-family: "IBM Plex Serif", serif; font-size: 1.3rem; margin: 0 0 10px; }
+      .open-card p { margin: 0 0 10px; color: var(--ink-soft); }
+      .open-card ul { margin: 0; padding-left: 20px; color: var(--ink-soft); }
+      .open-card li { margin-bottom: 6px; }
+
+      footer { padding: 56px 0 48px; margin-top: 40px; border-top: 1px solid var(--line); }
+      footer h2 { font-family: "IBM Plex Serif", serif; font-size: 1.7rem; margin: 0 0 8px; }
+      footer p { color: var(--ink-soft); max-width: 40rem; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      .fineprint { margin-top: 32px; font-size: 0.85rem; color: var(--ink-faint); }
+
+      /* Sections render fully visible — no scroll-triggered reveal, so
+         content is never dependent on animation timing to appear. */
+
+      @media (max-width: 820px) {
+        .stat-strip { grid-template-columns: 1fr 1fr; }
+        .grid, .two-col, .research-card, .featured-inner, .open-card { grid-template-columns: 1fr; }
+        header.hero { padding-top: 44px; }
+        .nav-inner a { padding: 12px 7px; font-size: 0.88rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Sections">
+      <div class="nav-inner">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Background</a>
+        <a href="#skills">Skills</a>
+        <span class="spacer"></span>
+        <a class="ext" href="https://github.com/Samiurr129" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="ext" href="https://www.linkedin.com/in/samiur-rahman29/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <header class="hero">
+        <p class="hero-role">DBA Researcher · Data &amp; Machine Learning</p>
+        <h1>Samiur Rahman</h1>
+        <p class="hero-lede">
+          Doctoral researcher at the <strong>University of Gloucestershire</strong> studying how ready UK SME
+          hauliers are to adopt hydrogen HGVs — combining <strong>Bayesian, explainable AI</strong> with fleet
+          economics. I build open data projects in <strong>Python and SQL</strong>: forecasting, optimisation
+          and risk analytics that turn messy operational data into decisions.
+        </p>
+        <p class="hero-meta">📍 Bradford, UK &nbsp;·&nbsp; samiurr129@gmail.com</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/Samiurr129" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/samiur-rahman29/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="mailto:samiurr129@gmail.com">Email me</a>
+        </div>
+
+        <div class="stat-strip" role="list" aria-label="Highlights">
+          <div class="stat" role="listitem"><div class="num">10</div><div class="lbl">Public projects on GitHub</div></div>
+          <div class="stat" role="listitem"><div class="num">Q1</div><div class="lbl">Journal paper, corresponding author</div></div>
+          <div class="stat" role="listitem"><div class="num">0.78</div><div class="lbl">Test AUC — credit default model (XGBoost)</div></div>
+          <div class="stat" role="listitem"><div class="num">10,000</div><div class="lbl">Monte Carlo runs in the HyFleet fleet model</div></div>
+        </div>
+      </header>
+
+      <!-- Research -->
+      <section id="research">
+        <div class="sec-head reveal">
+          <h2>Doctoral research — HyReady</h2>
+          <p>My DBA thesis tackles a practical problem: hydrogen freight is coming, but most small and mid-sized UK hauliers have no way to judge whether — or when — it makes sense for their fleet.</p>
+        </div>
+        <div class="research-card reveal">
+          <div>
+            <h3>How ready are UK SME hauliers for hydrogen HGVs?</h3>
+            <p>
+              HyReady develops a readiness framework for SME freight operators, pairing Bayesian modelling with
+              explainable AI so a fleet manager can see not just a score, but <em>why</em> — which vehicles, routes
+              and depots drive readiness, and what hydrogen price makes switching pay.
+            </p>
+            <p>
+              The work sits at the intersection of logistics, energy transition and business analytics, and is
+              designed for the point at which refuelling infrastructure reaches SMEs — so operators can plan
+              ahead of policy pressure rather than react to it.
+            </p>
+            <div class="chips" aria-label="Research interests">
+              <span class="chip">Freight decarbonisation</span>
+              <span class="chip">Hydrogen logistics</span>
+              <span class="chip">Explainable AI</span>
+              <span class="chip">Bayesian modelling</span>
+              <span class="chip">SME adoption</span>
+              <span class="chip amber">Business analytics</span>
+            </div>
+          </div>
+          <ul class="research-facts">
+            <li><span class="k">Programme</span>DBA (Doctor of Business Administration)</li>
+            <li><span class="k">University</span>University of Gloucestershire</li>
+            <li><span class="k">Started</span>July 2025</li>
+            <li><span class="k">Supervisors</span>Prof. Fadi Alkaraan · Dr Doaa Aly</li>
+            <li><span class="k">Methods</span>Bayesian inference, SHAP explainability, Monte Carlo simulation, survey &amp; interview research with SME owners</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div class="sec-head reveal">
+          <h2>GitHub projects</h2>
+          <p>All ten public projects from <a href="https://github.com/Samiurr129" target="_blank" rel="noopener">github.com/Samiurr129</a>, spanning hydrogen logistics, machine learning, forecasting and data analytics.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter projects by theme">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All projects</button>
+          <button class="filter-btn" data-filter="hydrogen" aria-pressed="false">Hydrogen &amp; logistics</button>
+          <button class="filter-btn" data-filter="ml" aria-pressed="false">Machine learning &amp; AI</button>
+          <button class="filter-btn" data-filter="analytics" aria-pressed="false">Data analytics</button>
+          <button class="filter-btn" data-filter="tools" aria-pressed="false">Tools &amp; learning</button>
+        </div>
+
+        <div class="grid" id="projectGrid">
+          <!-- HyFleet -->
+          <article class="card featured reveal" data-theme="hydrogen analytics">
+            <div class="featured-inner">
+              <div>
+                <div class="tag-row"><span class="theme">Featured · Hydrogen &amp; analytics</span><span class="lang">Jupyter Notebook</span></div>
+                <h3><a href="https://github.com/Samiurr129/hyfleet-hydrogen-readiness-analytics" target="_blank" rel="noopener">HyFleet — hydrogen readiness analytics for a UK SME haulier</a></h3>
+                <p>
+                  Which trucks in a 60-vehicle diesel fleet should switch to hydrogen first, and what would hydrogen
+                  have to cost for the switch to pay? An end-to-end pipeline: deliberately messy telematics data, a
+                  logged eight-step cleaning process, SQL analysis, a break-even model, a 10,000-run Monte Carlo
+                  simulation and a weighted readiness ranking, calibrated to published UK figures.
+                </p>
+                <div class="metrics">
+                  <div class="m"><div class="v">£6.90/kg</div><div class="t">Fleet break-even hydrogen price</div></div>
+                  <div class="m"><div class="v">~16,000</div><div class="t">Vehicle-days analysed</div></div>
+                  <div class="m"><div class="v">378 t</div><div class="t">CO₂e/yr from the 8 best first candidates</div></div>
+                </div>
+                <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>SQL · SQLite</span><span>Matplotlib</span><span>Seaborn</span><span>Monte Carlo</span></div>
+                <a class="repo-link" href="https://github.com/Samiurr129/hyfleet-hydrogen-readiness-analytics" target="_blank" rel="noopener">View repository →</a>
+              </div>
+              <div>
+                <p class="chart-title">Key findings</p>
+                <ul class="findings">
+                  <li>At 196.8p diesel and £10/kg hydrogen, switching the whole fleet adds about <strong>£1.1m a year</strong> in fuel — hydrogen wins fleet-wide in only ~2% of 10,000 modelled price scenarios.</li>
+                  <li>The best first candidates are <strong>eight Bradford and Wakefield rigids</strong> on regional work: nearly every day fits one fill and they end the day at base.</li>
+                  <li>Trunking artics burn the most diesel, but <strong>59% of their days exceed one fill</strong> — a later-stage option.</li>
+                  <li>If diesel falls to 150p, hydrogen must reach ~£5.30/kg to break even — the case depends on diesel staying high.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Credit card -->
+          <article class="card reveal" data-theme="ml analytics">
+            <div class="tag-row"><span class="theme">Machine learning · Analytics</span><span class="lang">Jupyter Notebook</span></div>
+            <h3><a href="https://github.com/Samiurr129/credit-card-portfolio-analytics" target="_blank" rel="noopener">Credit card portfolio analytics</a></h3>
+            <p>
+              End-to-end card portfolio case study on the UCI credit card dataset (30,000 cardholders): SQL KPI layer,
+              XGBoost default prediction with SHAP explanations, K-Means risk tiers and an Excel MI pack for
+              non-technical stakeholders. Protected characteristics are deliberately excluded from the model.
+            </p>
+            <div class="metrics">
+              <div class="m"><div class="v">0.781</div><div class="t">Test ROC-AUC (XGBoost)</div></div>
+              <div class="m"><div class="v">61.9%</div><div class="t">Of defaulter balance sits in one tier — 24% of customers</div></div>
+            </div>
+            <div class="stack"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>scikit-learn</span><span>SQL</span><span>Excel</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/credit-card-portfolio-analytics" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- HRS optimisation -->
+          <article class="card reveal" data-theme="hydrogen ml">
+            <div class="tag-row"><span class="theme">Hydrogen · Optimisation</span><span class="lang">Python</span></div>
+            <h3><a href="https://github.com/Samiurr129/hydrogen-refuelling-station-optimisation" target="_blank" rel="noopener">Hydrogen refuelling station optimisation</a></h3>
+            <p>
+              Where should the first hydrogen refuelling stations for UK freight go? Demand-weighted K-Means places
+              stations across 600 synthetic demand sites around ten real UK freight hubs, then measures demand
+              coverage by haversine distance. ★ 3 on GitHub.
+            </p>
+            <figure class="chart">
+              <p class="chart-title">Demand within 25 km of a station, by station count</p>
+              <svg viewBox="0 0 340 170" width="100%" role="img" aria-label="Bar chart: 5 stations cover 15.3 percent of demand, 10 stations 51.7 percent, 15 stations 63.5 percent, 20 stations 75.3 percent.">
+                <line x1="46" y1="140" x2="330" y2="140" stroke="var(--line)" stroke-width="1.5"/>
+                <g font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-faint)">
+                  <text x="42" y="144" text-anchor="end">0%</text>
+                  <text x="42" y="84" text-anchor="end">50%</text>
+                  <text x="42" y="24" text-anchor="end">100%</text>
+                </g>
+                <line x1="46" y1="80" x2="330" y2="80" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="46" y1="20" x2="330" y2="20" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+                <g fill="var(--accent)">
+                  <rect x="70" y="121.6" width="38" height="18.4" rx="3"/>
+                  <rect x="140" y="78" width="38" height="62" rx="3"/>
+                  <rect x="210" y="63.8" width="38" height="76.2" rx="3"/>
+                  <rect x="280" y="49.6" width="38" height="90.4" rx="3"/>
+                </g>
+                <g font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">
+                  <text x="89" y="112">15.3%</text>
+                  <text x="159" y="68">51.7%</text>
+                  <text x="229" y="54">63.5%</text>
+                  <text x="299" y="40">75.3%</text>
+                </g>
+                <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-soft)" text-anchor="middle">
+                  <text x="89" y="158">5 stations</text>
+                  <text x="159" y="158">10</text>
+                  <text x="229" y="158">15</text>
+                  <text x="299" y="158">20</text>
+                </g>
+              </svg>
+              <figcaption>Synthetic demand data. With 10 stations, 51.7% of daily demand is within 25 km; the busiest proposed station, in the Midlands, would serve ~20,700 kg/day.</figcaption>
+            </figure>
+            <div class="stack" style="margin-top:14px;"><span>Python</span><span>scikit-learn</span><span>K-Means</span><span>Geospatial</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/hydrogen-refuelling-station-optimisation" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- Clean-Provenance -->
+          <article class="card reveal" data-theme="tools">
+            <div class="tag-row"><span class="theme">Tool · Privacy</span><span class="lang">Python</span></div>
+            <h3><a href="https://github.com/Samiurr129/Clean-Provenance" target="_blank" rel="noopener">Clean-Provenance</a></h3>
+            <p>
+              Strips hidden tracking identifiers from documents before submission — editor tracking IDs such as
+              Grammarly and preflight document IDs, Office revision fingerprints and image metadata — from
+              .docx/.pptx/.xlsx and PNG/JPEG files, without changing a single word of the text. Zero dependencies,
+              fully offline; built from a real frustration in academic writing workflows.
+            </p>
+            <div class="stack"><span>Python</span><span>CLI</span><span>EXIF</span><span>Metadata</span><span>Privacy</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/Clean-Provenance" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- Fake news -->
+          <article class="card reveal" data-theme="ml">
+            <div class="tag-row"><span class="theme">Machine learning · NLP</span><span class="lang">Python</span></div>
+            <h3><a href="https://github.com/Samiurr129/Multimodal-Fake-News-Detection" target="_blank" rel="noopener">Multimodal fake news detection</a></h3>
+            <p>
+              A PyTorch pipeline that classifies news as real or fake by joining text and image evidence — BERT
+              encodes the article text, a CNN encodes the image, and the fused features make the call. Ships with a
+              demo dataset so the whole pipeline runs end to end. ★ 1 on GitHub.
+            </p>
+            <div class="stack"><span>PyTorch</span><span>BERT</span><span>CNN</span><span>Transformers</span><span>NLP</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/Multimodal-Fake-News-Detection" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- NHS -->
+          <article class="card reveal" data-theme="analytics">
+            <div class="tag-row"><span class="theme">Analytics · Forecasting</span><span class="lang">Jupyter Notebook</span></div>
+            <h3><a href="https://github.com/Samiurr129/NHS-Appointment-Delay-Prediction" target="_blank" rel="noopener">NHS appointment delay prediction</a></h3>
+            <p>
+              Appointment delay analysis done the careful way: time-ordered validation (no leakage from the future),
+              ARIMA and Prophet benchmarked against simple baselines, and statistical tests on the differences.
+              Uses synthetic practice data.
+            </p>
+            <div class="stack"><span>Python</span><span>ARIMA</span><span>Prophet</span><span>statsmodels</span><span>Time series</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/NHS-Appointment-Delay-Prediction" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- AI Search -->
+          <article class="card reveal" data-theme="ml tools">
+            <div class="tag-row"><span class="theme">AI agents · Tool</span><span class="lang">Python</span></div>
+            <h3><a href="https://github.com/Samiurr129/Building-Smarter-AI-Search" target="_blank" rel="noopener">Building smarter AI search</a></h3>
+            <p>
+              A command-line research assistant: a LangChain agent powered by Claude with web search and Wikipedia
+              tools, plus a graceful fallback search when no API key is set — so it still works out of the box.
+            </p>
+            <div class="stack"><span>Python</span><span>LangChain</span><span>Claude</span><span>LLM agents</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/Building-Smarter-AI-Search" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- Blockchain -->
+          <article class="card reveal" data-theme="hydrogen tools">
+            <div class="tag-row"><span class="theme">Supply chain · Blockchain</span><span class="lang">Solidity</span></div>
+            <h3><a href="https://github.com/Samiurr129/Blockchain-Projects" target="_blank" rel="noopener">Coffee farm supply chain on the blockchain</a></h3>
+            <p>
+              A Solidity smart contract giving a small coffee farm (MSME) a tamper-evident record of each batch from
+              harvest to sale — only the current owner can record each step, and every step emits an event. Full
+              lifecycle covered by end-to-end tests on a local in-memory Ethereum chain.
+            </p>
+            <div class="stack"><span>Solidity</span><span>Ethereum</span><span>Smart contracts</span><span>Supply chain</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/Blockchain-Projects" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- Python for AI -->
+          <article class="card reveal" data-theme="tools">
+            <div class="tag-row"><span class="theme">Learning</span><span class="lang">Python</span></div>
+            <h3><a href="https://github.com/Samiurr129/Python-for-AI" target="_blank" rel="noopener">Python for AI</a></h3>
+            <p>
+              Runnable Python practice exercises covering the working toolkit: REST APIs, pandas, Matplotlib,
+              classes and error handling.
+            </p>
+            <div class="stack"><span>Python</span><span>pandas</span><span>APIs</span><span>Matplotlib</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/Python-for-AI" target="_blank" rel="noopener">View repository →</a>
+          </article>
+
+          <!-- Quiz game -->
+          <article class="card reveal" data-theme="tools">
+            <div class="tag-row"><span class="theme">Learning</span><span class="lang">Python</span></div>
+            <h3><a href="https://github.com/Samiurr129/python-quiz-game" target="_blank" rel="noopener">Python quiz game</a></h3>
+            <p>
+              A command-line multiple-choice quiz with JSON-driven questions, input validation, scoring and timing —
+              a small, complete, well-structured Python program.
+            </p>
+            <div class="stack"><span>Python</span><span>JSON</span><span>CLI</span></div>
+            <a class="repo-link" href="https://github.com/Samiurr129/python-quiz-game" target="_blank" rel="noopener">View repository →</a>
+          </article>
+        </div>
+        <p id="filterEmpty" style="display:none; color: var(--ink-faint); margin-top: 16px;">No projects in this theme yet.</p>
+      </section>
+
+      <!-- Publications + background -->
+      <section id="publications">
+        <div class="sec-head reveal">
+          <h2>Publications &amp; background</h2>
+        </div>
+        <div class="two-col">
+          <div class="panel reveal">
+            <h3>Research output</h3>
+            <ul class="pub-list">
+              <li>
+                <span class="status pub">Published · Q1 journal</span>
+                <p><strong>Corresponding author</strong> — paper in <em>Frontiers in Artificial Intelligence</em> (2026), applying AI methods to perovskite materials research.</p>
+              </li>
+              <li>
+                <span class="status">Under review</span>
+                <p><strong>Three papers</strong> currently under review at peer-reviewed journals, spanning AI applications and logistics.</p>
+              </li>
+              <li>
+                <span class="status">In preparation</span>
+                <p><strong>Four to five further papers</strong> in progress, including outputs from the HyReady doctoral research on hydrogen freight readiness.</p>
+              </li>
+              <li>
+                <span class="status">Doctoral thesis</span>
+                <p><strong>HyReady</strong> — a Bayesian, explainable-AI readiness framework for SME adoption of hydrogen HGVs in the UK.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="panel reveal" id="background">
+            <h3>Education</h3>
+            <ul class="timeline">
+              <li>
+                <span class="when">Jul 2025 — present</span>
+                <p class="what">DBA, University of Gloucestershire</p>
+                <p>Doctoral research on SME hydrogen-freight readiness (HyReady). Supervised by Prof. Fadi Alkaraan and Dr Doaa Aly.</p>
+              </li>
+              <li>
+                <span class="when">Master's</span>
+                <p class="what">MSc Logistics, Data and Supply Chain Management, University of Bradford</p>
+                <p>The data-and-logistics foundation behind the analytics projects above.</p>
+              </li>
+              <li>
+                <span class="when">Bachelor's</span>
+                <p class="what">BEng Mechanical Engineering, CUET, Bangladesh</p>
+                <p>Engineering grounding in systems, modelling and quantitative methods.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <div class="sec-head reveal">
+          <h2>Skills &amp; tools</h2>
+        </div>
+        <div class="panel reveal">
+          <div class="skill-group">
+            <h4>Programming &amp; data</h4>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span>
+              <span class="chip">SQL · SQLite</span><span class="chip">Excel</span><span class="chip">Power BI</span>
+              <span class="chip">Git &amp; GitHub</span><span class="chip">Jupyter</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Machine learning &amp; statistics</h4>
+            <div class="chips">
+              <span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">PyTorch</span>
+              <span class="chip">SHAP explainability</span><span class="chip">Bayesian modelling</span>
+              <span class="chip">Monte Carlo simulation</span><span class="chip">Time series · ARIMA / Prophet</span>
+              <span class="chip">K-Means clustering</span><span class="chip">BERT / Transformers</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Visualisation &amp; communication</h4>
+            <div class="chips">
+              <span class="chip">Matplotlib</span><span class="chip">Seaborn</span>
+              <span class="chip">Finding-led chart design</span><span class="chip">Stakeholder MI packs</span>
+              <span class="chip">Academic writing</span><span class="chip">Research interviews</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Domain</h4>
+            <div class="chips">
+              <span class="chip amber">Logistics &amp; supply chain</span><span class="chip amber">Hydrogen &amp; energy transition</span>
+              <span class="chip amber">Credit risk analytics</span><span class="chip amber">Healthcare forecasting</span>
+              <span class="chip amber">SME research</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Research and data work -->
+      <section id="research-work">
+        <div class="open-card reveal">
+          <div>
+            <h3>Research and data work</h3>
+            <p>
+              My doctoral research and data work cover research support, data analysis and related roles —
+              research assistant / associate, data analyst and research support — in logistics, data and
+              business analytics.
+            </p>
+            <p>
+              I'm also keen to <strong>start lecturing</strong>: I'm new to teaching in higher education rather
+              than an experienced lecturer, and what I bring is a strong, current research practice — published
+              and doctoral-level work in logistics, data and AI that I can teach from first-hand.
+            </p>
+          </div>
+          <ul>
+            <li><strong>Roles:</strong> research assistant / associate, data analyst, research support</li>
+            <li><strong>Lecturing:</strong> keen to begin — research-led, in logistics, data and business analytics</li>
+            <li><strong>Locations:</strong> Bradford, Leeds, Manchester, Sheffield</li>
+            <li><strong>Modes:</strong> on-site, hybrid or remote</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer id="contact">
+        <h2>Get in touch</h2>
+        <p>
+          For research collaboration, part-time roles, or questions about any project here, email is fastest —
+          or connect with me on LinkedIn.
+        </p>
+        <div class="foot-links">
+          <a class="btn primary" href="mailto:samiurr129@gmail.com">samiurr129@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/samiur-rahman29/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Samiurr129" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="fineprint">Samiur Rahman · Bradford, UK.</p>
+      </footer>
+    </div>
+
+    <script>
+      // Project theme filter
+      (function () {
+        var buttons = document.querySelectorAll('.filter-btn');
+        var cards = document.querySelectorAll('#projectGrid .card');
+        var empty = document.getElementById('filterEmpty');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+            btn.setAttribute('aria-pressed', 'true');
+            var f = btn.getAttribute('data-filter');
+            var visible = 0;
+            cards.forEach(function (card) {
+              var show = f === 'all' || (card.getAttribute('data-theme') || '').split(' ').indexOf(f) !== -1;
+              card.classList.toggle('hidden', !show);
+              if (show) visible++;
+            });
+            empty.style.display = visible === 0 ? 'block' : 'none';
+          });
+        });
+      })();
+
+    </script>
+  </body>
+</html>
